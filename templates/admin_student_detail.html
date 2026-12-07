@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talaba profili | Smart Dormitory</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f6fc;
+        }
+
+        .profile-header {
+            background: #172235;
+            color: white;
+            padding: 35px 0;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.06);
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            background: #dceaff;
+            color: #1769e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/admin">
+            SMART DORMITORY ADMIN
+        </a>
+
+        <div>
+            <a href="/admin/students" class="btn btn-outline-light btn-sm">
+                Orqaga
+            </a>
+            <a href="/logout" class="btn btn-danger btn-sm">
+                Chiqish
+            </a>
+        </div>
+    </div>
+</nav>
+
+<header class="profile-header">
+    <div class="container">
+        <h1 class="fw-bold">Talaba profili</h1>
+        <p class="mb-0">Talaba ma'lumotlarini ko'rish va tahrirlash</p>
+    </div>
+</header>
+
+<main class="container py-5">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="profile-card">
+
+        <div class="text-center mb-4">
+            <div class="avatar">
+                {{ student.fullname[0]|upper }}
+            </div>
+
+            <h3 class="fw-bold">{{ student.fullname }}</h3>
+
+            <span class="badge bg-primary">
+                Talaba
+            </span>
+        </div>
+
+        <hr>
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    Talabaning ID raqami
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    value="{{ student.id }}"
+                    disabled
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    To'liq ism
+                </label>
+
+                <input
+                    type="text"
+                    name="fullname"
+                    class="form-control"
+                    value="{{ student.fullname }}"
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    value="{{ student.username }}"
+                    required
+                >
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn btn-primary btn-lg">
+                    💾 Saqlash
+                </button>
+
+                <a href="/admin/students" class="btn btn-secondary btn-lg">
+                    Bekor qilish
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 Smart Dormitory. Barcha huquqlar himoyalangan.
+</footer>
+
+</body>
+</html>

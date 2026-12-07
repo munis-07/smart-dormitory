@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arizalarim | Smart Dormitory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">SMART DORMITORY</a>
+        <div>
+            <a href="/" class="btn btn-outline-light btn-sm">Bosh sahifa</a>
+            <a href="/rooms" class="btn btn-outline-light btn-sm">Xonalar</a>
+            <a href="/logout" class="btn btn-danger btn-sm">Chiqish</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <h2 class="fw-bold mb-2">Mening arizalarim</h2>
+    <p class="text-muted mb-4">Yuborgan arizalaringiz holatini kuzating.</p>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Xona raqami</th>
+                    <th>Ariza holati</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for application in applications %}
+                    <tr>
+                        <td>{{ application.id }}</td>
+                        <td>{{ application.room_number }}</td>
+                        <td>
+                            {% if application.status == "Approved" %}
+                                <span class="badge bg-success">Tasdiqlangan</span>
+                            {% elif application.status == "Rejected" %}
+                                <span class="badge bg-danger">Rad etilgan</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Kutilmoqda</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center py-4">
+                            Siz hali ariza yubormagansiz.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/rooms" class="btn btn-primary mt-3">Xonalarni ko‘rish</a>
+</div>
+
+<footer class="footer">
+    <p>© 2026 Smart Dormitory</p>
+</footer>
+
+</body>
+</html>
